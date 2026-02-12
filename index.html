@@ -16,7 +16,6 @@
 
         body {
             height: 100vh;
-            height: 100dvh;
             overflow: hidden;
             background: linear-gradient(to bottom, #0f0c29, #1a0033, #000);
             color: white;
@@ -48,7 +47,6 @@
             z-index: 2;
             width: 100%;
             height: 100vh;
-            height: 100dvh;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -57,6 +55,7 @@
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.8s ease;
+            background: transparent;
         }
 
         .screen.active {
@@ -150,18 +149,33 @@
 
         /* Animations */
         @keyframes glow {
-            from { text-shadow: 0 0 10px #fff; }
-            to   { text-shadow: 0 0 30px #ffccd5; }
+            from {
+                text-shadow: 0 0 10px #fff;
+            }
+
+            to {
+                text-shadow: 0 0 30px #ffccd5;
+            }
         }
 
         @keyframes blink {
-            50% { opacity: 0.3; }
+            50% {
+                opacity: 0.3;
+            }
         }
 
         @keyframes pulse {
-            0%   { transform: scale(1); }
-            50%  { transform: scale(1.08); }
-            100% { transform: scale(1); }
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+
+            100% {
+                transform: scale(1);
+            }
         }
 
         @keyframes float {
@@ -171,7 +185,15 @@
             }
         }
 
-        audio { display: none; }
+        audio {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                background: linear-gradient(to bottom, #0f0c29, #1a0033, #000);
+            }
+        }
     </style>
 </head>
 
@@ -231,15 +253,15 @@
         document.getElementById("background-music").volume = 0.1;
 
         const screens = {
-            intro:    document.getElementById("intro"),
-            middle:   document.getElementById("middle"),
+            intro: document.getElementById("intro"),
+            middle: document.getElementById("middle"),
             question: document.getElementById("question"),
-            final:    document.getElementById("final")
+            final: document.getElementById("final")
         };
 
-        const noBtn  = document.getElementById("no");
+        const noBtn = document.getElementById("no");
         const yesBtn = document.getElementById("yes");
-        const photo  = document.getElementById("photo");
+        const photo = document.getElementById("photo");
 
         function showScreen(current, next) {
             screens[current].classList.remove("active");
@@ -258,10 +280,10 @@
         noBtn.addEventListener("click", (e) => {
             e.stopPropagation();
             noClicks++;
-            const maxX = window.innerWidth  - 120;
+            const maxX = window.innerWidth - 120;
             const maxY = window.innerHeight - 120;
-            noBtn.style.left      = Math.random() * maxX + "px";
-            noBtn.style.top       = Math.random() * maxY + "px";
+            noBtn.style.left = Math.random() * maxX + "px";
+            noBtn.style.top = Math.random() * maxY + "px";
             noBtn.style.transform = `scale(${1 - noClicks * 0.1})`;
             if (noClicks > 4) noBtn.innerText = "Pleaseee 🥺";
             if (noClicks > 7) noBtn.innerText = "You can't say no 😈";
@@ -278,9 +300,9 @@
             setInterval(() => {
                 const heart = document.createElement("div");
                 heart.classList.add("heart");
-                heart.innerText      = "❤️";
-                heart.style.left     = Math.random() * 100 + "vw";
-                heart.style.bottom   = "-20px";
+                heart.innerText = "❤️";
+                heart.style.left = Math.random() * 100 + "vw";
+                heart.style.bottom = "-20px";
                 heart.style.fontSize = Math.random() * 20 + 15 + "px";
                 document.body.appendChild(heart);
                 setTimeout(() => heart.remove(), 4000);
@@ -289,18 +311,18 @@
 
         /* ── CANVAS STARS ── */
         const canvas = document.getElementById("stars");
-        const ctx    = canvas.getContext("2d");
-        canvas.width  = window.innerWidth;
+        const ctx = canvas.getContext("2d");
+        canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
 
         /* Background twinkling stars */
         class Star {
             constructor() {
-                this.x      = Math.random() * canvas.width;
-                this.y      = Math.random() * canvas.height;
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
                 this.radius = Math.random() * 1.5;
-                this.alpha  = Math.random();
-                this.speed  = Math.random() * 0.02;
+                this.alpha = Math.random();
+                this.speed = Math.random() * 0.02;
             }
             draw() {
                 ctx.beginPath();
@@ -322,60 +344,52 @@
             }
 
             reset() {
-                // Start from the top edge or left edge
                 if (Math.random() < 0.5) {
-                    // Top edge
                     this.x = Math.random() * canvas.width;
                     this.y = -20;
                 } else {
-                    // Left edge
                     this.x = -20;
-                    this.y = Math.random() * (canvas.height * 0.5); // upper half
+                    this.y = Math.random() * (canvas.height * 0.5);
                 }
 
-                // Always travel down-right
-                const angle   = (Math.random() * 20 + 25) * (Math.PI / 180); // 25–45°
-                const speed   = Math.random() * 6 + 5;                        // 5–11 px/frame
-                this.vx       = Math.cos(angle) * speed;
-                this.vy       = Math.sin(angle) * speed;
+                const angle = (Math.random() * 20 + 25) * (Math.PI / 180);
+                const speed = Math.random() * 6 + 5;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
 
-                this.length   = Math.random() * 80 + 60;   // trail length in pixels
-                this.opacity  = Math.random() * 0.4 + 0.6; // 0.6–1.0
-                this.lineWidth= Math.random() * 1.5 + 0.5; // 0.5–2 px
+                this.length = Math.random() * 80 + 60;
+                this.opacity = Math.random() * 0.4 + 0.6;
+                this.lineWidth = Math.random() * 1.5 + 0.5;
             }
 
             draw() {
-                // The trail goes BEHIND the star head, opposite to velocity direction
                 const tailX = this.x - (this.vx / Math.hypot(this.vx, this.vy)) * this.length;
                 const tailY = this.y - (this.vy / Math.hypot(this.vx, this.vy)) * this.length;
 
                 const grad = ctx.createLinearGradient(tailX, tailY, this.x, this.y);
-                grad.addColorStop(0, `rgba(255,255,255,0)`);           // tail: transparent
-                grad.addColorStop(1, `rgba(255,255,255,${this.opacity})`); // head: bright
+                grad.addColorStop(0, `rgba(255,255,255,0)`);
+                grad.addColorStop(1, `rgba(255,255,255,${this.opacity})`);
 
                 ctx.beginPath();
                 ctx.moveTo(tailX, tailY);
                 ctx.lineTo(this.x, this.y);
                 ctx.strokeStyle = grad;
-                ctx.lineWidth   = this.lineWidth;
-                ctx.lineCap     = "round";
+                ctx.lineWidth = this.lineWidth;
+                ctx.lineCap = "round";
                 ctx.stroke();
 
-                // Bright glowing dot at the head
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.lineWidth * 1.2, 0, Math.PI * 2);
                 ctx.fillStyle = `rgba(255,255,255,${this.opacity})`;
                 ctx.fill();
             }
-
         }
 
-        const stars        = [];
+        const stars = [];
         const shootingStars = [];
 
         for (let i = 0; i < 200; i++) stars.push(new Star());
 
-        // Spawn one new shooting star every second
         setInterval(() => {
             const ss = new ShootingStar();
             shootingStars.push(ss);
@@ -385,7 +399,6 @@
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             stars.forEach(s => s.update());
 
-            // Update and remove stars that have gone off screen
             for (let i = shootingStars.length - 1; i >= 0; i--) {
                 const ss = shootingStars[i];
                 ss.x += ss.vx;
@@ -402,18 +415,19 @@
         animate();
 
         window.addEventListener("resize", () => {
-            canvas.width  = window.innerWidth;
+            canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
+            document.body.style.height = `${window.innerHeight}px`; // Adjust the body height on resize
         });
 
-        // Handle mobile orientation change
         window.addEventListener("orientationchange", () => {
             setTimeout(() => {
-                canvas.width  = window.innerWidth;
+                canvas.width = window.innerWidth;
                 canvas.height = window.innerHeight;
             }, 200);
         });
     </script>
 
 </body>
+
 </html>
