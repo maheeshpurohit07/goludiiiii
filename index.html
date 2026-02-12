@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Goluuuuu ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(to bottom, #0f0c29, #1a0033, #000);
+            color: white;
+            position: relative;
+        }
+
+        #stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+        }
+
+        /* Screens */
+        .screen {
+            position: absolute;
+            z-index: 2;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.8s ease;
+        }
+
+        .screen.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            animation: glow 2s infinite alternate;
+        }
+
+        p {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .tap {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            opacity: 0.6;
+            animation: blink 1.5s infinite;
+        }
+
+        .buttons {
+            position: relative;
+            height: 250px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 14px 28px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            position: absolute;
+            transition: 0.3s ease;
+        }
+
+        #yes {
+            background: #ffccd5;
+            color: #8b0000;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 10px;
+        }
+
+        #yes:hover {
+            transform: translateX(-50%) scale(1.1);
+        }
+
+        #no {
+            background: #222;
+            color: white;
+        }
+
+        /* Final */
+        .final h1 {
+            font-size: 2.5rem;
+        }
+
+        /* Secret Photo */
+        .photo-container {
+            margin-top: 25px;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: 1.5s ease;
+        }
+
+        .photo-container.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .photo-container img {
+            width: 250px;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(255, 192, 203, 0.8);
+        }
+
+        /* Hearts */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float 4s linear forwards;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Animations */
+        @keyframes glow {
+            from { text-shadow: 0 0 10px #fff; }
+            to   { text-shadow: 0 0 30px #ffccd5; }
+        }
+
+        @keyframes blink {
+            50% { opacity: 0.3; }
+        }
+
+        @keyframes pulse {
+            0%   { transform: scale(1); }
+            50%  { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            to {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        audio { display: none; }
+    </style>
+</head>
+
+<body>
+
+    <audio id="background-music" autoplay loop>
+        <source src="songTrim.mp3" type="audio/mp3">
+    </audio>
+
+    <canvas id="stars"></canvas>
+
+    <!-- INTRO -->
+    <div class="screen active" id="intro">
+        <div>
+            <h1>Hey Goluuuuu ❤️</h1>
+            <p>I made something special just for you…</p>
+            <div class="tap">Tap anywhere</div>
+        </div>
+    </div>
+
+    <!-- MIDDLE -->
+    <div class="screen" id="middle">
+        <div>
+            <h1>My Sweet Goluuuuu 💕</h1>
+            <p>"You make everything feel so much better. I love how we can just be ourselves together, whether we're
+                laughing or just hanging out. I'm so grateful to have you in my life, you really mean a lot to me." 💕
+            </p>
+            <div class="tap">Tap to continue</div>
+        </div>
+    </div>
+
+    <!-- QUESTION -->
+    <div class="screen" id="question">
+        <div>
+            <h1>Will you be my Valentine? 💌</h1>
+            <div class="buttons">
+                <button id="yes">YES 💖</button>
+                <button id="no">NO 🙄</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINAL -->
+    <div class="screen final" id="final">
+        <div>
+            <h1>I LOVE YOU GOLUUUUU 💕</h1>
+            <p>Yayyyyyyyyy 🥹❤️</p>
+
+            <div class="photo-container" id="photo">
+                <img src="photo.jpeg" alt="Us ❤️">
+                <p>My favorite person 💫</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("background-music").volume = 0.1;
+
+        const screens = {
+            intro:    document.getElementById("intro"),
+            middle:   document.getElementById("middle"),
+            question: document.getElementById("question"),
+            final:    document.getElementById("final")
+        };
+
+        const noBtn  = document.getElementById("no");
+        const yesBtn = document.getElementById("yes");
+        const photo  = document.getElementById("photo");
+
+        function showScreen(current, next) {
+            screens[current].classList.remove("active");
+            screens[next].classList.add("active");
+        }
+
+        document.body.addEventListener("click", () => {
+            if (screens.intro.classList.contains("active")) {
+                showScreen("intro", "middle");
+            } else if (screens.middle.classList.contains("active")) {
+                showScreen("middle", "question");
+            }
+        });
+
+        let noClicks = 0;
+        noBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            noClicks++;
+            const maxX = window.innerWidth  - 120;
+            const maxY = window.innerHeight - 120;
+            noBtn.style.left      = Math.random() * maxX + "px";
+            noBtn.style.top       = Math.random() * maxY + "px";
+            noBtn.style.transform = `scale(${1 - noClicks * 0.1})`;
+            if (noClicks > 4) noBtn.innerText = "Pleaseee 🥺";
+            if (noClicks > 7) noBtn.innerText = "You can't say no 😈";
+        });
+
+        yesBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            showScreen("question", "final");
+            startHearts();
+            setTimeout(() => { photo.classList.add("show"); }, 2000);
+        });
+
+        function startHearts() {
+            setInterval(() => {
+                const heart = document.createElement("div");
+                heart.classList.add("heart");
+                heart.innerText      = "❤️";
+                heart.style.left     = Math.random() * 100 + "vw";
+                heart.style.bottom   = "-20px";
+                heart.style.fontSize = Math.random() * 20 + 15 + "px";
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 4000);
+            }, 150);
+        }
+
+        /* ── CANVAS STARS ── */
+        const canvas = document.getElementById("stars");
+        const ctx    = canvas.getContext("2d");
+        canvas.width  = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        /* Background twinkling stars */
+        class Star {
+            constructor() {
+                this.x      = Math.random() * canvas.width;
+                this.y      = Math.random() * canvas.height;
+                this.radius = Math.random() * 1.5;
+                this.alpha  = Math.random();
+                this.speed  = Math.random() * 0.02;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,255,255,${this.alpha})`;
+                ctx.fill();
+            }
+            update() {
+                this.alpha += this.speed;
+                if (this.alpha <= 0 || this.alpha >= 1) this.speed = -this.speed;
+                this.draw();
+            }
+        }
+
+        /* ── FIXED Shooting Stars ── */
+        class ShootingStar {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                // Start from the top edge or left edge
+                if (Math.random() < 0.5) {
+                    // Top edge
+                    this.x = Math.random() * canvas.width;
+                    this.y = -20;
+                } else {
+                    // Left edge
+                    this.x = -20;
+                    this.y = Math.random() * (canvas.height * 0.5); // upper half
+                }
+
+                // Always travel down-right
+                const angle   = (Math.random() * 20 + 25) * (Math.PI / 180); // 25–45°
+                const speed   = Math.random() * 6 + 5;                        // 5–11 px/frame
+                this.vx       = Math.cos(angle) * speed;
+                this.vy       = Math.sin(angle) * speed;
+
+                this.length   = Math.random() * 80 + 60;   // trail length in pixels
+                this.opacity  = Math.random() * 0.4 + 0.6; // 0.6–1.0
+                this.lineWidth= Math.random() * 1.5 + 0.5; // 0.5–2 px
+            }
+
+            draw() {
+                // The trail goes BEHIND the star head, opposite to velocity direction
+                const tailX = this.x - (this.vx / Math.hypot(this.vx, this.vy)) * this.length;
+                const tailY = this.y - (this.vy / Math.hypot(this.vx, this.vy)) * this.length;
+
+                const grad = ctx.createLinearGradient(tailX, tailY, this.x, this.y);
+                grad.addColorStop(0, `rgba(255,255,255,0)`);           // tail: transparent
+                grad.addColorStop(1, `rgba(255,255,255,${this.opacity})`); // head: bright
+
+                ctx.beginPath();
+                ctx.moveTo(tailX, tailY);
+                ctx.lineTo(this.x, this.y);
+                ctx.strokeStyle = grad;
+                ctx.lineWidth   = this.lineWidth;
+                ctx.lineCap     = "round";
+                ctx.stroke();
+
+                // Bright glowing dot at the head
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.lineWidth * 1.2, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255,255,255,${this.opacity})`;
+                ctx.fill();
+            }
+
+        }
+
+        const stars        = [];
+        const shootingStars = [];
+
+        for (let i = 0; i < 200; i++) stars.push(new Star());
+
+        // Spawn one new shooting star every second
+        setInterval(() => {
+            const ss = new ShootingStar();
+            shootingStars.push(ss);
+        }, 1000);
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(s => s.update());
+
+            // Update and remove stars that have gone off screen
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const ss = shootingStars[i];
+                ss.x += ss.vx;
+                ss.y += ss.vy;
+                if (ss.x > canvas.width + 50 || ss.y > canvas.height + 50) {
+                    shootingStars.splice(i, 1);
+                } else {
+                    ss.draw();
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        window.addEventListener("resize", () => {
+            canvas.width  = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+
+</body>
+</html>
